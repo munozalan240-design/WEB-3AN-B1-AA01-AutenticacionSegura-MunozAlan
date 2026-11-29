@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Mi área";
+    var esAdmin = User.IsInRole("Administrador");
+}
+
+<div class="hero-taller text-white py-4 px-4 text-start">
+    <h2 class="text-white mb-1"><i class="bi bi-person-badge icono-principal"></i> Bienvenido</h2>
+    <p class="mb-2">@User.Identity?.Name</p>
+    <span class="badge @(esAdmin ? "bg-warning text-dark" : "bg-light text-dark") fs-6">
+        <i class="bi @(esAdmin ? "bi-shield-lock" : "bi-person")"></i>
+        @(esAdmin ? "Administrador" : "Cliente")
+    </span>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <a asp-controller="Perfil" asp-action="Index" class="tarjeta-servicio text-center">
+            <i class="bi bi-person-circle icono"></i>
+            <h5 class="mt-3 fw-bold">Mi perfil</h5>
+            <p class="text-muted mb-0">Consulta tus datos registrados.</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Perfil" asp-action="CambiarContrasena" class="tarjeta-servicio text-center">
+            <i class="bi bi-key icono"></i>
+            <h5 class="mt-3 fw-bold">Cambiar contraseña</h5>
+            <p class="text-muted mb-0">Actualiza tu contraseña de forma segura.</p>
+        </a>
+    </div>
+    @if (esAdmin)
+    {
+        <div class="col-md-4">
+            <a asp-controller="Administracion" asp-action="Index" class="tarjeta-servicio text-center">
+                <i class="bi bi-people icono"></i>
+                <h5 class="mt-3 fw-bold">Administrar usuarios</h5>
+                <p class="text-muted mb-0">Roles, habilitar y deshabilitar cuentas.</p>
+            </a>
+        </div>
+    }
+</div>

@@ -1,0 +1,41 @@
+# ===== Visual Studio / .NET =====
+.vs/
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+.vscode/
+*.log
+*.tmp
+
+# ===== Carpetas generadas por herramientas de EF =====
+BuildHost-net472/
+BuildHost-netcore/
+
+# ===== Paquetes NuGet =====
+*.nupkg
+packages/
+project.lock.json
+
+# ===== SECRETOS: nunca subir =====
+secrets.json
+appsettings.Development.local.json
+appsettings.*.local.json
+*.env
+.env
+
+# ===== Publicación =====
+publish/
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+
+# ===== Sistema operativo =====
+Thumbs.db
+desktop.ini
+.DS_Store
