@@ -27,7 +27,10 @@ Módulo de identidad para el sistema web de un taller automotriz: registro, inic
 La separación es lógica, por carpetas. Los controladores **no** contienen reglas de negocio ni consultas a la base de datos: solo reciben la petición, validan el `ModelState` y llaman a un servicio.
 
 ```
-AutenticacionSegura/
+(raíz del repositorio)
+├── README.md
+├── AutenticacionSegura.slnx
+└── AutenticacionSegura/            → proyecto ASP.NET Core MVC
 ├── Controllers/          → PRESENTACIÓN: controladores delgados
 │   ├── CuentaController.cs          (registro, login, logout, recuperación)
 │   ├── PerfilController.cs          (ver perfil, cambiar contraseña)
@@ -67,9 +70,9 @@ AutenticacionSegura/
 
 ### 4.1 Clonar el repositorio
 ```bash
-git clone https://github.com/<usuario>/WEB-3AN-B1-AA01-AutenticacionSegura-MunozAlan.git
+git clone https://github.com/munozalan240-design/WEB-3AN-B1-AA01-AutenticacionSegura-MunozAlan.git
 ```
-Abrir el archivo `.sln` en Visual Studio.
+Abrir el archivo `AutenticacionSegura.slnx` en Visual Studio.
 
 ### 4.2 Cadena de conexión
 En `appsettings.json` ajustar el nombre del servidor SQL según el equipo:
@@ -123,7 +126,7 @@ La parte **no secreta** de la configuración de correo sí está en `appsettings
 ```powershell
 Update-Database
 ```
-**Opción B: script SQL.** Crear en SSMS la base `AA01_AutenticacionSegura` y ejecutar `BaseDeDatos/script_AA01.sql`.
+**Opción B: script SQL.** Crear en SSMS la base `AA01_AutenticacionSegura` y ejecutar `AutenticacionSegura/BaseDeDatos/script_AA01.sql`.
 
 ### 4.5 Ejecutar
 Presionar **F5** en Visual Studio. Al iniciar, la aplicación ejecuta el *seeding*:
